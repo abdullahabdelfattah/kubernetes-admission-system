@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontdeploy
+  labels:
+    app: frontdeploy
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: frontdeploy
+  template:
+    metadata:
+      labels:
+        app: frontdeploy
+    spec:
+      containers:
+      - name: frontdeploy
+        image: abdullahabdelfattah/frontend:latest7
+        ports:
+        - containerPort: 80
